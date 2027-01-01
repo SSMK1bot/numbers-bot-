@@ -1,75 +1,419 @@
-  "accounts": "[]",
-  "bad_guys": "[]",
-  "daily_reward": "1",
-  "my_account_content": "\"\"",
-  "transfer_minimum": "5",
-  "sell_prices": "{\"20\": 50, \"966\": 100, \"971\": 100, \"1\": 150, \"44\": 150, \"7\": 75, \"default\": 25}",
-  "pending_accounts": "[]",
-  "number_files": "[]",
-  "sold_accounts_sessions": "{}",
-  "support_user": "\"@p350q\"",
-  "support_bot_url": "null",
-  "manual_stars_enabled": "false",
-  "manual_stars_username": "\"@p225q\"",
-  "auto_backup_enabled": "true",
-  "welcome_msg": "\"🌟 أهلاً بك في بوت ابـو يـزن لـبـيـع الارقـام\\n\\n📱 أرقام تيليجرام من دول مختلفة\\n✅ حسابات أصلية\\n⚡ استلام فوري بعد الشراء\\n💎 ضمان على الأرقام\\n\\n🆔 معرّفك: {}\\n⭐ رصيدك: {}\\n👤 اسم المستخدم: {}\"",
-  "rules_message": "\"📋 **شروط الاستخدام وسياسة الخصوصية**\\n\\n1️⃣ **الاستخدام القانوني**\\n   • يُسمح باستخدام البوت فقط للأغراض القانونية.\\n   • يجب الالتزام بقوانين بلدك وقواعد تيليجرام.\\n\\n2️⃣ **الضمان والاسترداد**\\n   • الحسابات المباعة غير قابلة للاسترداد بعد استلام كود التفعيل.\\n   • مدة الضمان: **24 ساعة** من وقت الشراء.\\n   • الضمان يغطي فقط عدم صلاحية الحساب (رقم غير فعال).\\n   • البوت غير مسؤول عن أي حظر أو تقييد يحدث للحساب بعد الشراء.\\n\\n3️⃣ **الأمان والخصوصية**\\n   • جميع بيانات الحسابات وجلسات المستخدمين **مشفرة** (تشفير بسيط).\\n   • كلمة مرور التحقق بخطوتين (2FA) تُرسل مع الحساب ويجب **تغييرها فوراً**.\\n   • نوصي بتسجيل الخروج من الحساب بعد الاستخدام (متاح زر في البوت).\\n\\n4️⃣ **مسؤولية المستخدم**\\n   • أنت المسؤول الوحيد عن استخدام الحساب المشترى.\\n   • لا تشارك بيانات الحساب مع أي شخص آخر.\\n   • في حالة وجود مشكلة، تواصل مع الدعم خلال 24 ساعة.\\n\\n5️⃣ **الحماية من الاختراق**\\n   • البوت يستخدم نظام حماية من محاولات الدخول المتكررة.\\n   • سيتم حظر أي محاولة اختراق أو استخدام غير مصرح به.\\n\\n6️⃣ **التواصل والدعم**\\n   • لأي استفسار أو مشكلة: {}\\n   • وقت الرد: خلال 24 ساعة كحد أقصى.\\n\\n🛑 **ملاحظة:** الرصيد والأسعار بالنجوم\\n\\n🔒 **باستخدامك للبوت، أنت توافق على هذه الشروط.**\"",
-  "maintenance_message": "\"🔧 البوت حالياً في وضع الصيانة.\\n\\n⏳ يرجى الانتظار حتى الانتهاء من الصيانة.\"",
-  "button_texts": "{\"buy\": \"🛒 شراء أرقام\", \"my_account\": \"👤 حسابي\", \"transfer\": \"♻️ تحويل رصيد\", \"recharge\": \"💳 شحن رصيد\", \"change_lang\": \"🌐 تغيير اللغة\", \"referral\": \"👥 الإحالة\", \"rules\": \"⚠️ الشروط\", \"support\": \"🆘 الدعم الفني\", \"trust_channel\": \"🔍 قناة التفعيلات\"}",
-  "button_colors": "{\"buy\": \"success\", \"buy_sessions\": \"primary\", \"daily_gift\": \"primary\", \"updates\": \"primary\", \"my_account\": \"primary\", \"transfer\": \"primary\", \"recharge\": \"success\", \"change_lang\": \"primary\", \"referral\": \"primary\", \"change_currency\": \"danger\", \"support\": \"danger\", \"trust_channel\": \"primary\"}",
-  "ui_v2_applied": "true",
-  "money_migrated_to_stars_v1": "true",
-  "referral_invites_required": "5",
-  "referral_reward": "1",
-  "referral_rule_v1": "true",
-  "menu_layout": "[[\"buy\", \"buy_sessions\"], [\"daily_gift\", \"my_account\"], [\"recharge\"], [\"transfer\", \"referral\"], [\"change_lang\", \"rules\"], [\"updates\", \"trust_channel\"], [\"support\"]]",
-  "transfer_layout_v1": "true",
-  "verified_8634237662": "true",
-  "lang_8634237662": "\"ar\"",
-  "verified_998347915": "true",
-  "lang_998347915": "\"ar\"",
-  "updates_channel": "\"POW_ER1\"",
-  "verified_9050002792": "true",
-  "lang_9050002792": "\"ar\"",
-  "trust_channel": "\"JDLD_UW\"",
-  "force": "[\"https://t.me/POW_ER1\", \"https://t.me/JDLD_UW\"]",
-  "support_admin_url": "\"https://t.me/MK_WY\"",
-  "stars_charge_disabled": "false",
-  "action_logs": "[{\"timestamp\": \"2026-12-31T13:37:14.074428\", \"action\": \"stars_charge_toggle\", \"details\": \"Admin 998347915 set stars_charge_disabled=False\"}]",
-  "exchange_rates": "{\"sham_syp_per_usd\": 14.275}",
-  "payment_methods": "[{\"type\": \"manual\", \"name\": \"شام كاش\", \"name_translations\": {\"ar\": \"شام كاش\"}, \"address\": \"55c252c04ced5f0802dad0d03164463d\", \"clisha\": \"حوّل المبلغ ثم أرسل صورة التأكيد، ولا ترسل بدون إثبات\", \"color\": \"primary\"}]",
-  "star_invoice_49df76bc44ed33f9689eb870d52144286be0dd1b440e27e7432093aaa827932a": "{\"user_id\": 9050002792, \"stars\": 1, \"status\": \"pending\", \"created_at\": \"2026-12-31T13:47:56.332169\", \"invoice_url\": \"https://t.me/$KAGLXGyTsVFgCwAAcgnVZEhUTCs\"}",
-  "stars_transaction_counter": "100001",
-  "star_transaction_100001": "{\"id\": \"100001\", \"user_id\": 998347915, \"username\": \"@MK_WY\", \"stars\": 1, \"kind\": \"recharge\", \"status\": \"completed\", \"created_at\": \"2026-12-31T13:50:19.679012\", \"payment_method\": \"telegram_stars\", \"charge_id\": \"stx_4WFryglWZA26ugDCrX27vTcHpmeHv_aNiu7NgMFFHYJaJdwrQQkrt9WAy7sy-U1k2ZkJxQLaZWDlJ9rVPsyflz4zdv9GOq4Ks-NWd3646ULA5X-Z78piNfOve-lWdu3\", \"telegram_payment_charge_id\": \"stx_4WFryglWZA26ugDCrX27vTcHpmeHv_aNiu7NgMFFHYJaJdwrQQkrt9WAy7sy-U1k2ZkJxQLaZWDlJ9rVPsyflz4zdv9GOq4Ks-NWd3646ULA5X-Z78piNfOve-lWdu3\", \"provider_charge_id\": \"998347915_24\", \"payment_message_id\": 83, \"refundable\": true}",
-  "star_payment_message_998347915_83": "\"100001\"",
-  "star_charge_index_01ca5ce7833236ac8987bc091728e1de011aceca68fc8b4d75c9f093e30f7724": "\"100001\"",
-  "star_invoice_ba5cf3bb3de681f155085db88ea364bdece75be62b31ee0ab14d059dd177aa7f": "{\"user_id\": 998347915, \"stars\": 1, \"status\": \"completed\", \"created_at\": \"2026-12-31T13:50:14.273221\", \"invoice_url\": \"https://t.me/$9ufRkmyTsVFiCwAA7lTPexg-_nA\", \"last_precheckout_query_id\": \"4287871646838703960\", \"transaction_id\": \"100001\", \"telegram_charge_id\": \"stx_4WFryglWZA26ugDCrX27vTcHpmeHv_aNiu7NgMFFHYJaJdwrQQkrt9WAy7sy-U1k2ZkJxQLaZWDlJ9rVPsyflz4zdv9GOq4Ks-NWd3646ULA5X-Z78piNfOve-lWdu3\", \"payment_count\": 1}",
-  "verified_8781711798": "true",
-  "lang_8781711798": "\"ar\"",
-  "verified_1212303196": "true",
-  "lang_1212303196": "\"ar\"",
-  "custom_account_types": "{\"spam_numbers\": {\"emoji\": \"⛔\", \"label_ar\": \"أرقام سبام\", \"label_en\": \"spam numbers\", \"label_ru\": \"spam numbers\", \"multiplier\": 0.15}, \"ارقام_سليمه\": {\"emoji\": \"✅\", \"label_ar\": \"ارقام سليمه\", \"label_en\": \"ارقام سليمه\", \"label_ru\": \"ارقام سليمه\", \"multiplier\": 0.3}}",
-  "verified_891287507": "true",
-  "lang_891287507": "\"ar\"",
-  "bot_stats": "{\"total_sales\": 0, \"total_revenue\": 0, \"total_users\": 5}",
-  "user_998347915": "{\"coins\": 1, \"id\": 998347915, \"username\": \"MK_WY\", \"first_name\": \"𝐀𝐋 𝐒𝐇𝐀𝐌𝐈\", \"stars_total\": 1, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:20:13.585776\"}",
-  "countries": "[{\"name\": \"أمريكا\", \"calling_code\": \"1\", \"price\": 15.0}]",
-  "add_acc_data_9050002792": "{\"calling_code\": \"1\", \"name\": \"أمريكا\", \"price\": \"15.0\", \"acc_type\": \"spam\"}",
-  "accounts_1": "[{\"phone_number\": \"12495604336\", \"two-step\": \"M\", \"session\": \"1AZWarzwBu0CILFwSE8PGhk3k606DC8UKk_XJApUqhmndwxnoezhHakpGZub6SMKERRgb9bHn6yn8SD0wK-hDC1IhsggQM-vjvWcOQ3eoa1co9NBCfv_cT_qEGCNe85F_is0nIz23OSW4EZ7tY25T_xpkGtnyqVE0pyuzqhXnt_uZeIhnur9oflGZ4ZexsA5QkxJuI0-8OZb2K6wB4kpo07rxpNLK2wKq3lJDlmjqWPYmgHctFUMKG79eCogs6p4I_ZVgmf3eF7S1ZIwo-r8zXb84x2t6FQiTM2NtkBi-EQXRSwQ9_CNtHaDihOzPpbr6wDSj-LDLC97ODjTFh-qeRo61EM2Vhgo=\", \"type\": \"spam\", \"added_at\": \"2026-12-31 14:50:58\", \"description\": \"رقم سبام\"}]",
-  "user_8781711798": "{\"coins\": 0, \"id\": 8781711798, \"username\": \"b_jlb\", \"first_name\": \"𝙈𝙞𝙠𝙚𝙮🖤.!(مورد ارقام)\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:53:51.120919\"}",
-  "buy_type_8781711798": "\"clean\"",
-  "user_8634237662": "{\"coins\": 0, \"id\": 8634237662, \"username\": \"RamosManager7\", \"first_name\": \"سعودي 🇸🇦 سليم\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:18:28.615117\"}",
-  "buy_mode_8634237662": "\"number\"",
-  "buy_mode_8781711798": "\"number\"",
-  "user_9050002792": "{\"coins\": 0, \"id\": 9050002792, \"username\": \"Shshsujji\", \"first_name\": \"Tim\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:32:44.630528\"}",
-  "user_891287507": "{\"coins\": 0, \"id\": 891287507, \"username\": \"\", \"first_name\": \"امريكي\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T14:21:47.831502\"}",
-  "buy_mode_891287507": "\"number\"",
-  "buy_type_891287507": "\"spam\"",
-  "buy_type_8634237662": "\"spam_numbers\"",
-  "add_acc_type_9050002792": "\"ارقام_سليمه\"",
-  "admins": "[998347915]",
-  "maintenance_mode": "true",
-  "last_auto_backup": "\"2026-12-31_16-17-04\"",
-  "auto_crypto_last_block": "142566044",
-  "auto_crypto_bnb_last_block": "142614005"
+import asyncio
+import logging
+import os
+import sqlite3
+from datetime import datetime
+
+from aiogram import Bot, Dispatcher, F
+from aiogram.filters import Command, CommandStart
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import (
+    CallbackQuery,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    LabeledPrice,
+    Message,
+    PreCheckoutQuery,
+)
+
+logging.basicConfig(level=logging.INFO)
+
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+OWNER_ID = int(os.getenv("OWNER_ID", "998347915"))
+SUPPORT = os.getenv("SUPPORT_USERNAME", "@MK_WY")
+SHAM_CASH_INFO = os.getenv("SHAM_CASH_INFO", "تواصل مع المالك للحصول على عنوان التحويل.")
+
+if not BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN is missing. Set it in Termux first.")
+
+bot = Bot(BOT_TOKEN)
+dp = Dispatcher()
+
+DB_FILE = "abu_yazan.db"
+
+CATEGORIES = {
+    "old": "📱 أرقام قديمة",
+    "clean": "✅ أرقام سليمة",
+    "spam": "⛔ أرقام سبام",
+    "channels": "📢 قنوات وخدمات إعلانية",
 }
+
+STATUS_LABELS = {
+    "pending": "⏳ قيد المراجعة",
+    "paid": "✅ مدفوع",
+    "rejected": "❌ مرفوض",
+}
+
+
+class AddProductFSM(StatesGroup):
+    category = State()
+    name = State()
+    stars_price = State()
+    manual_price = State()
+    description = State()
+
+
+class RechargeFSM(StatesGroup):
+    amount = State()
+
+
+db = sqlite3.connect(DB_FILE, check_same_thread=False)
+db.row_factory = sqlite3.Row
+db.execute("PRAGMA journal_mode=WAL")
+db.execute("PRAGMA foreign_keys=ON")
+
+db.executescript("""
+CREATE TABLE IF NOT EXISTS users (
+    user_id INTEGER PRIMARY KEY,
+    username TEXT,
+    balance INTEGER DEFAULT 0,
+    joined_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    category TEXT NOT NULL,
+    name TEXT NOT NULL,
+    stars_price INTEGER NOT NULL,
+    manual_price INTEGER NOT NULL,
+    description TEXT DEFAULT '',
+    active INTEGER DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    product_id INTEGER,
+    method TEXT NOT NULL,
+    amount INTEGER NOT NULL,
+    status TEXT DEFAULT 'pending',
+    charge_id TEXT,
+    created_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT
+);
+
+CREATE TABLE IF NOT EXISTS receipts (
+    user_id INTEGER PRIMARY KEY,
+    order_id INTEGER NOT NULL
+);
+""")
+db.execute("INSERT OR IGNORE INTO settings VALUES ('maintenance', '0')")
+db.commit()
+
+
+def is_owner(user_id: int) -> bool:
+    return user_id == OWNER_ID
+
+
+def is_maintenance() -> bool:
+    row = db.execute("SELECT value FROM settings WHERE key='maintenance'").fetchone()
+    return bool(row and row["value"] == "1")
+
+
+def save_user(user) -> None:
+    db.execute(
+        """
+        INSERT INTO users(user_id, username, joined_at)
+        VALUES (?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET username=excluded.username
+        """,
+        (user.id, user.username or "", datetime.now().isoformat()),
+    )
+    db.commit()
+
+
+def main_menu() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="🛍️ المتجر", callback_data="store")],
+        [
+            InlineKeyboardButton(text="👤 حسابي", callback_data="account"),
+            InlineKeyboardButton(text="💳 شحن الرصيد", callback_data="recharge"),
+        ],
+        [
+            InlineKeyboardButton(text="📦 طلباتي", callback_data="myorders"),
+            InlineKeyboardButton(text="📋 الشروط", callback_data="rules"),
+        ],
+        [InlineKeyboardButton(text="🆘 الدعم الفني", url=f"https://t.me/{SUPPORT.lstrip('@')}")],
+    ])
+
+
+def owner_menu() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="📊 الإحصائيات", callback_data="admin_stats")],
+        [
+            InlineKeyboardButton(text="📦 المنتجات", callback_data="admin_products"),
+            InlineKeyboardButton(text="➕ إضافة منتج", callback_data="admin_add_product"),
+        ],
+        [
+            InlineKeyboardButton(text="🧾 الطلبات", callback_data="admin_orders"),
+            InlineKeyboardButton(text="👥 المستخدمون", callback_data="admin_users"),
+        ],
+        [InlineKeyboardButton(text="🔧 تبديل الصيانة", callback_data="admin_maintenance")],
+    ])
+
+
+def back_button(target: str = "home") -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="🔙 رجوع", callback_data=target)]
+    ])
+
+
+@dp.message(CommandStart())
+async def start(message: Message, state: FSMContext):
+    await state.clear()
+    save_user(message.from_user)
+    if is_maintenance() and not is_owner(message.from_user.id):
+        await message.answer("🔧 البوت تحت الصيانة حالياً.")
+        return
+    await message.answer(
+        f"🌟 أهلاً بك في متجر أبو يزن\n\n🆔 معرفك: {message.from_user.id}",
+        reply_markup=main_menu(),
+    )
+
+
+@dp.message(Command("admin"))
+async def admin(message: Message, state: FSMContext):
+    if not is_owner(message.from_user.id):
+        return
+    await state.clear()
+    await message.answer("👑 لوحة تحكم المالك", reply_markup=owner_menu())
+
+
+@dp.callback_query(F.data == "admin_add_product")
+async def admin_add_product_start(call: CallbackQuery, state: FSMContext):
+    if not is_owner(call.from_user.id):
+        await call.answer("غير مصرح.", show_alert=True)
+        return
+    cats = "\n".join(f"`{k}`: {v}" for k, v in CATEGORIES.items())
+    await state.set_state(AddProductFSM.category)
+    await call.message.edit_text(f"أرسل رمز القسم:\n{cats}", parse_mode="Markdown")
+    await call.answer()
+
+
+@dp.message(AddProductFSM.category)
+async def fsm_cat(message: Message, state: FSMContext):
+    cat = (message.text or "").strip()
+    if cat not in CATEGORIES:
+        await message.answer("❌ قسم غير صحيح. أعد المحاولة.")
+        return
+    await state.update_data(category=cat)
+    await state.set_state(AddProductFSM.name)
+    await message.answer("أرسل اسم المنتج:")
+
+
+@dp.message(AddProductFSM.name)
+async def fsm_name(message: Message, state: FSMContext):
+    name = (message.text or "").strip()
+    if len(name) < 2:
+        await message.answer("❌ الاسم قصير جداً.")
+        return
+    await state.update_data(name=name)
+    await state.set_state(AddProductFSM.stars_price)
+    await message.answer("أرسل السعر بالنجوم (رقم صحيح موجب):")
+
+
+@dp.message(AddProductFSM.stars_price)
+async def fsm_stars(message: Message, state: FSMContext):
+    try:
+        val = int((message.text or "").strip())
+        if val < 1:
+            raise ValueError
+    except ValueError:
+        await message.answer("❌ أدخل رقماً صحيحاً أكبر من 0.")
+        return
+    await state.update_data(stars_price=val)
+    await state.set_state(AddProductFSM.manual_price)
+    await message.answer("أرسل السعر اليدوي (رقم صحيح موجب):")
+
+
+@dp.message(AddProductFSM.manual_price)
+async def fsm_manual(message: Message, state: FSMContext):
+    try:
+        val = int((message.text or "").strip())
+        if val < 1:
+            raise ValueError
+    except ValueError:
+        await message.answer("❌ أدخل رقماً صحيحاً أكبر من 0.")
+        return
+    await state.update_data(manual_price=val)
+    await state.set_state(AddProductFSM.description)
+    await message.answer("أرسل وصف المنتج:")
+
+
+@dp.message(AddProductFSM.description)
+async def fsm_desc(message: Message, state: FSMContext):
+    data = await state.get_data()
+    desc = (message.text or "").strip()
+    db.execute(
+        """
+        INSERT INTO products(category, name, stars_price, manual_price, description)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (data["category"], data["name"], data["stars_price"], data["manual_price"], desc),
+    )
+    db.commit()
+    await state.clear()
+    await message.answer("✅ تمت إضافة المنتج.", reply_markup=owner_menu())
+
+
+@dp.message(Command("addbalance"))
+async def cmd_add_balance(message: Message):
+    if not is_owner(message.from_user.id):
+        return
+    parts = (message.text or "").split()
+    if len(parts) != 3:
+        await message.answer("الاستخدام: /addbalance user_id amount")
+        return
+    try:
+        user_id, amount = int(parts[1]), int(parts[2])
+    except ValueError:
+        await message.answer("❌ قيم غير صالحة.")
+        return
+    cur = db.execute("UPDATE users SET balance = balance + ? WHERE user_id=?", (amount, user_id))
+    db.commit()
+    if cur.rowcount == 0:
+        await message.answer("❌ المستخدم غير موجود.")
+        return
+    await message.answer("✅ تم تحديث الرصيد.")
+    try:
+        await bot.send_message(user_id, f"💳 تم إضافة {amount} إلى رصيدك.")
+    except Exception:
+        pass
+
+
+@dp.callback_query(F.data == "recharge")
+async def recharge_start(call: CallbackQuery, state: FSMContext):
+    await state.set_state(RechargeFSM.amount)
+    await call.message.edit_text("💳 أرسل مبلغ الشحن المطلوب (رقم موجب):", reply_markup=back_button("home"))
+    await call.answer()
+
+
+@dp.message(RechargeFSM.amount)
+async def recharge_amount(message: Message, state: FSMContext):
+    try:
+        amount = int((message.text or "").strip())
+        if amount < 1:
+            raise ValueError
+    except ValueError:
+        await message.answer("❌ أدخل رقماً صحيحاً.")
+        return
+    cur = db.execute(
+        """
+        INSERT INTO orders(user_id, product_id, method, amount, status, created_at)
+        VALUES (?, NULL, 'recharge', ?, 'pending', ?)
+        """,
+        (message.from_user.id, amount, datetime.now().isoformat()),
+    )
+    order_id = cur.lastrowid
+    db.execute("INSERT OR REPLACE INTO receipts(user_id, order_id) VALUES (?, ?)", (message.from_user.id, order_id))
+    db.commit()
+    await state.clear()
+    await message.answer(
+        f"🧾 طلب شحن #{order_id}\nالمبلغ: {amount}\n{SHAM_CASH_INFO}\nأرسل صورة الإيصال هنا."
+    )
+
+
+@dp.callback_query(F.data.startswith("balance_buy_"))
+async def balance_buy(call: CallbackQuery):
+    product_id = int(call.data.split("_")[2])
+    p = db.execute("SELECT * FROM products WHERE id=? AND active=1", (product_id,)).fetchone()
+    u = db.execute("SELECT balance FROM users WHERE user_id=?", (call.from_user.id,)).fetchone()
+    if not p or not u or u["balance"] < p["manual_price"]:
+        await call.answer("الرصيد غير كافٍ أو المنتج غير متاح.", show_alert=True)
+        return
+    with db:
+        db.execute("UPDATE users SET balance = balance - ? WHERE user_id=?", (p["manual_price"], call.from_user.id))
+        db.execute(
+            """
+            INSERT INTO orders(user_id, product_id, method, amount, status, created_at)
+            VALUES (?, ?, 'balance', ?, 'paid', ?)
+            """,
+            (call.from_user.id, product_id, p["manual_price"], datetime.now().isoformat()),
+        )
+    await call.message.answer(f"✅ تم الشراء من الرصيد: {p['name']}")
+    await bot.send_message(OWNER_ID, f"💰 شراء بالرصيد: مستخدم {call.from_user.id} - {p['name']}")
+    await call.answer()
+
+
+@dp.pre_checkout_query()
+async def pre_checkout(query: PreCheckoutQuery):
+    try:
+        kind, product_id, user_id = query.invoice_payload.split(":")
+        p = db.execute("SELECT * FROM products WHERE id=? AND active=1", (int(product_id),)).fetchone()
+        ok = (
+            kind == "product"
+            and int(user_id) == query.from_user.id
+            and p is not None
+            and query.currency == "XTR"
+            and query.total_amount == p["stars_price"]
+        )
+    except Exception:
+        ok = False
+    await query.answer(ok=ok, error_message=None if ok else "تعذر التحقق من الفاتورة.")
+
+
+@dp.message(F.successful_payment)
+async def successful_payment(message: Message):
+    payment = message.successful_payment
+    try:
+        kind, product_id, user_id = payment.invoice_payload.split(":")
+        if kind != "product" or int(user_id) != message.from_user.id:
+            return
+        p = db.execute("SELECT * FROM products WHERE id=? AND active=1", (int(product_id),)).fetchone()
+        if not p:
+            return
+        db.execute(
+            """
+            INSERT INTO orders(user_id, product_id, method, amount, status, charge_id, created_at)
+            VALUES (?, ?, 'telegram_stars', ?, 'paid', ?, ?)
+            """,
+            (message.from_user.id, p["id"], payment.total_amount, payment.telegram_payment_charge_id, datetime.now().isoformat()),
+        )
+        db.commit()
+        await message.answer("✅ تم الدفع وتسجيل طلبك بنجاح.")
+        await bot.send_message(OWNER_ID, f"⭐ دفع نجوم: {message.from_user.id} - {p['name']} ({payment.total_amount})")
+    except Exception as exc:
+        logging.exception("Payment error: %s", exc)
+        await message.answer("تعذر تسجيل الطلب. تواصل مع الدعم.")
+
+
+@dp.callback_query(F.data.startswith(("approve_", "reject_")))
+async def review_order(call: CallbackQuery):
+    if not is_owner(call.from_user.id):
+        await call.answer("غير مصرح.", show_alert=True)
+        return
+    action, order_id_str = call.data.split("_")
+    order_id = int(order_id_str)
+    order = db.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
+    if not order or order["status"] != "pending":
+        await call.answer("تمت مراجعة الطلب مسبقاً.", show_alert=True)
+        return
+    status = "paid" if action == "approve" else "rejected"
+    with db:
+        db.execute("UPDATE orders SET status=? WHERE id=?", (status, order_id))
+        db.execute("DELETE FROM receipts WHERE order_id=?", (order_id,))
+        if status == "paid" and order["method"] == "recharge":
+            db.execute("UPDATE users SET balance = balance + ? WHERE user_id=?", (order["amount"], order["user_id"]))
+    await bot.send_message(
+        order["user_id"],
+        "✅ تم اعتماد العملية بنجاح." if status == "paid" else "❌ تم رفض العملية.",
+    )
+    await call.message.edit_caption(caption=f"طلب #{order_id} - {STATUS_LABELS[status]}")
+    await call.answer("تم التحديث.")
+
+
+async def main():
+    await bot.delete_webhook(drop_pending_updates=True)
+    await dp.start_polling(bot)
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    finally:
+        db.close()

@@ -516,24 +516,53 @@ return await message.answer("⛔ غير مصرح.")
 with db() as con:
 users = con.execute("SELECT COUNT(*) n FROM users").fetchone()["n"]
 total = co
+import os, threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import Application, CommandHandler, CallbackQueryHandler
 
-start - Start the bot
-admin - Open admin dashboard
-addproduct - Add a new product
-delproduct - Delete a product
-products - View all products
-orders - View all orders
-stats - View bot statistics
-approve - Approve a payment
-reject - Reject a payment
-setpayinfo - Update Sham Cash payment information
-setwelcome - Update welcome message
-setrules - Update bot rules
-addchannel - Add a channel
-delchannel - Delete a channel
-addnumber - Add a phone number
-editnumber - Edit a phone number
-delnumber - Delete a phone number
-addbutton - Add a custom button
-editbutton - Edit a custom button
-delbutton - Delete a custom button
+SUPPORT = "https://t.me/username"
+
+class H(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
+    def log_message(self, *a): pass
+
+threading.Thread(target=lambda: HTTPServer(("0.0.0.0", int(os.getenv("PORT", 10000))), H).serve_forever(), daemon=True).start()
+
+def menu():
+    return InlineKeyboardMarkup([
+        [InlineKeyboardButton("🛍️ المنتجات", callback_data="products"), InlineKeyboardButton("⭐ شحن نجوم + TON", callback_data="charge")],
+        [InlineKeyboardButton("💰 رصيدي", callback_data="balance"), InlineKeyboardButton("👤 حسابي", callback_data="account")],
+        [InlineKeyboardButton("🛠️ الدعم الفني", url=SUPPORT)],
+    ])
+
+def back():
+    return InlineKeyboardMarkup([[InlineKeyboardButton("🔙 رجوع", callback_data="home")]])
+
+async def start(update: Update, context):
+    name = update.effective_user.first_name
+    await update.message.reply_text(f"أهلاً فيك {name} 👋\n\nاختر من القائمة:", reply_markup=menu())
+
+async def buttons(update: Update, context):
+    q = update.callback_query
+    await q.answer()
+    u = q.from_user
+    texts = {
+        "home": ("اختر من القائمة:", menu()),
+        "products": ("🛍️ المنتجات\n\nقريباً رح تنضاف المنتجات هون.", back()),
+        "charge": ("⭐ شحن نجوم + TON\n\nاختر نوع الشحن من الدعم الفني حالياً.", back()),
+        "balance": ("💰 رصيدك الحالي: 0$", back()),
+        "account": (f"👤 حسابي\n\nالاسم: {u.first_name}\nالآيدي: {u.id}", back()),
+    }
+    text, kb = texts[q.data]
+    await q.edit_message_text(text, reply_markup=kb)
+
+app = Application.builder().token(os.getenv("BOT_TOKEN")).build()
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CallbackQueryHandler(buttons))
+app.run_polling()
+
+
+
+شوف صيغه مزبوطه بس مشكلتها انو وقت دفع  يكون دفع وهمي من رصيد لبوت  مثل ل بصوره لزبون م يدفع من نجومه فهمت ف عدل عليها + ضيف اعدادات لبوت لاضافه لقنوات ولارقام وتعديل ازرار لبوت و الولن الازرار بدون شرح

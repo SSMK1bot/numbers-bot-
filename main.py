@@ -1,330 +1,75 @@
-
-import os
-import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
-from decimal import Decimal, InvalidOperation
-
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import (
-    Application,
-    CommandHandler,
-    CallbackQueryHandler,
-    MessageHandler,
-    ContextTypes,
-    filters
-)
-
-SUPPORT = "https://t.me/username"
-
-balances = {}
-pending_requests = {}
-
-
-# SERVER
-class H(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"ok")
-
-    def log_message(self, *args):
-        pass
-
-
-threading.Thread(
-    target=lambda: HTTPServer(
-        ("0.0.0.0", int(os.getenv("PORT", 10000))), H
-    ).serve_forever(),
-    daemon=True
-).start()
-
-
-# MAIN MENU
-def menu():
-    return InlineKeyboardMarkup([
-        [
-            InlineKeyboardButton("📱 الأرقام", callback_data="numbers"),
-            InlineKeyboardButton("📢 القنوات", callback_data="channels")
-        ],
-        [
-            InlineKeyboardButton("⭐ شحن نجوم + TON", callback_data="charge")
-        ],
-        [
-            InlineKeyboardButton("💳 شحن الرصيد", callback_data="topup"),
-            InlineKeyboardButton("💸 تحويل رصيد", callback_data="transfer")
-        ],
-        [
-            InlineKeyboardButton("💰 رصيدي", callback_data="balance"),
-            InlineKeyboardButton("👤 حسابي", callback_data="account")
-        ],
-        [
-            InlineKeyboardButton("📋 الشروط", callback_data="rules")
-        ],
-        [
-            InlineKeyboardButton("🛠️ الدعم الفني", url=SUPPORT)
-        ]
-    ])
-
-
-def back():
-    return InlineKeyboardMarkup([
-        [InlineKeyboardButton("🔙 رجوع", callback_data="home")]
-    ])
-
-
-# NUMBERS CATEGORIES
-def numbers_menu():
-    return InlineKeyboardMarkup([
-        [InlineKeyboardButton("🟡 حسابات قديمة", callback_data="number_old")],
-        [InlineKeyboardButton("🟢 حسابات جديدة", callback_data="number_new")],
-        [InlineKeyboardButton("⭐ حسابات مميزة", callback_data="number_special")],
-        [InlineKeyboardButton("⚫ ملكيات قديمة", callback_data="number_ownership")],
-        [InlineKeyboardButton("🔙 رجوع", callback_data="home")]
-    ])
-
-
-# CHANNEL CATEGORIES
-def channels_menu():
-    return InlineKeyboardMarkup([
-        [InlineKeyboardButton("🟡 قنوات قديمة", callback_data="channel_old")],
-        [InlineKeyboardButton("🟢 قنوات جديدة", callback_data="channel_new")],
-        [InlineKeyboardButton("⭐ قنوات مميزة", callback_data="channel_special")],
-        [InlineKeyboardButton("✅ قنوات موثقة", callback_data="channel_verified")],
-        [InlineKeyboardButton("🔙 رجوع", callback_data="home")]
-    ])
-
-
-# PAYMENT MENU
-def payment_menu():
-    return InlineKeyboardMarkup([
-        [
-            InlineKeyboardButton("💵 دفع آسيا", callback_data="pay_asia"),
-            InlineKeyboardButton("⭐ دفع نجوم", callback_data="pay_stars")
-        ],
-        [
-            InlineKeyboardButton("💎 عملات رقمية", callback_data="pay_crypto")
-        ],
-        [
-            InlineKeyboardButton("🔙 رجوع", callback_data="home")
-        ]
-    ])
-
-
-# START
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    u = update.effective_user
-
-    balances.setdefault(u.id, Decimal("0.00"))
-
-    await update.message.reply_text(
-        f"🌟 أهلاً بك {u.first_name}\n\n"
-        f"🆔 معرفك: {u.id}\n"
-        f"💰 رصيدك: {balances[u.id]:.2f}$\n\n"
-        "اختر من القائمة:",
-        reply_markup=menu()
-    )
-
-
-# BUTTONS
-async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    q = update.callback_query
-    await q.answer()
-
-    u = q.from_user
-    balances.setdefault(u.id, Decimal("0.00"))
-    bal = balances[u.id]
-
-    data = q.data
-
-    if data == "home":
-        context.user_data.clear()
-        await q.edit_message_text(
-            "🌟 القائمة الرئيسية\n\nاختر القسم المطلوب:",
-            reply_markup=menu()
-        )
-
-    elif data == "numbers":
-        await q.edit_message_text(
-            "📱 قسم الأرقام\n━━━━━━━━━━━━━━\n\nاختر القسم:",
-            reply_markup=numbers_menu()
-        )
-
-    elif data == "channels":
-        await q.edit_message_text(
-            "📢 قسم القنوات\n━━━━━━━━━━━━━━\n\nاختر القسم:",
-            reply_markup=channels_menu()
-        )
-
-    elif data.startswith("number_"):
-        names = {
-            "number_old": "🟡 حسابات قديمة",
-            "number_new": "🟢 حسابات جديدة",
-            "number_special": "⭐ حسابات مميزة",
-            "number_ownership": "⚫ ملكيات قديمة"
-        }
-
-        await q.edit_message_text(
-            f"{names[data]}\n━━━━━━━━━━━━━━\n\n"
-            "لا توجد منتجات متاحة حالياً.",
-            reply_markup=back()
-        )
-
-    elif data.startswith("channel_"):
-        names = {
-            "channel_old": "🟡 قنوات قديمة",
-            "channel_new": "🟢 قنوات جديدة",
-            "channel_special": "⭐ قنوات مميزة",
-            "channel_verified": "✅ قنوات موثقة"
-        }
-
-        await q.edit_message_text(
-            f"{names[data]}\n━━━━━━━━━━━━━━\n\n"
-            "لا توجد منتجات متاحة حالياً.",
-            reply_markup=back()
-        )
-
-    elif data in ("charge", "topup"):
-        await q.edit_message_text(
-            "💳 شحن الرصيد\n\nاختر طريقة الدفع:",
-            reply_markup=payment_menu()
-        )
-
-    elif data in ("pay_asia", "pay_stars", "pay_crypto"):
-        context.user_data["awaiting"] = data
-
-        methods = {
-            "pay_asia": "💵 دفع آسيا",
-            "pay_stars": "⭐ دفع نجوم",
-            "pay_crypto": "💎 عملات رقمية"
-        }
-
-        await q.edit_message_text(
-            f"{methods[data]}\n\nأرسل المبلغ المطلوب:",
-            reply_markup=back()
-        )
-
-    elif data == "transfer":
-        context.user_data.clear()
-        context.user_data["awaiting"] = "transfer_id"
-
-        await q.edit_message_text(
-            "💸 تحويل رصيد بين المستخدمين\n"
-            "━━━━━━━━━━━━━━\n\n"
-            f"💰 رصيدك الحالي: {bal:.2f}$\n"
-            "💱 العمولة: 0.01$\n\n"
-            "أرسل آيدي المستلم:",
-            reply_markup=InlineKeyboardMarkup([
-                [InlineKeyboardButton("❌ إلغاء", callback_data="home")]
-            ])
-        )
-
-    elif data == "balance":
-        await q.edit_message_text(
-            f"💰 رصيدك الحالي: {bal:.2f}$",
-            reply_markup=back()
-        )
-
-    elif data == "account":
-        await q.edit_message_text(
-            "👤 حسابي\n━━━━━━━━━━━━━━\n\n"
-            f"الاسم: {u.first_name}\n"
-            f"الآيدي: {u.id}\n"
-            f"الرصيد: {bal:.2f}$",
-            reply_markup=back()
-        )
-
-    elif data == "rules":
-        await q.edit_message_text(
-            "📋 شروط الاستخدام\n\n"
-            "1- الالتزام بالقوانين.\n"
-            "2- عدم استخدام الخدمات بشكل مخالف.\n"
-            "3- التواصل مع الدعم عند وجود مشكلة.\n"
-            "4- عدم مشاركة بياناتك الخاصة.",
-            reply_markup=back()
-        )
-
-
-# MESSAGES
-async def messages(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    mode = context.user_data.get("awaiting")
-
-    if not mode:
-        return
-
-    value = update.message.text.strip()
-    uid = update.effective_user.id
-
-    if mode == "transfer_id":
-        if not value.isdigit():
-            await update.message.reply_text("❌ أرسل آيدي صحيح.")
-            return
-
-        if int(value) == uid:
-            await update.message.reply_text("❌ لا يمكنك تحويل الرصيد لنفسك.")
-            return
-
-        context.user_data["transfer_to"] = value
-        context.user_data["awaiting"] = "transfer_amount"
-
-        await update.message.reply_text("💰 أرسل مبلغ التحويل:")
-
-    elif mode == "transfer_amount":
-        try:
-            amount = Decimal(value)
-            if not amount.is_finite() or amount <= 0:
-                raise InvalidOperation
-        except InvalidOperation:
-            await update.message.reply_text("❌ المبلغ غير صحيح.")
-            return
-
-        if amount < 5:
-            await update.message.reply_text("❌ الحد الأدنى للتحويل 5$.")
-            return
-
-        if balances.get(uid, Decimal("0")) < amount + Decimal("0.01"):
-            await update.message.reply_text("❌ رصيدك غير كافٍ.")
-            return
-
-        recipient = context.user_data["transfer_to"]
-        context.user_data.clear()
-
-        await update.message.reply_text(
-            "✅ تم استلام طلب التحويل للمراجعة.\n\n"
-            f"🆔 المستلم: {recipient}\n"
-            f"💰 المبلغ: {amount:.2f}$\n"
-            "💱 العمولة: 0.01$",
-            reply_markup=menu()
-        )
-
-    elif mode in ("pay_asia", "pay_stars", "pay_crypto"):
-        try:
-            amount = Decimal(value)
-            if not amount.is_finite() or amount <= 0:
-                raise InvalidOperation
-        except InvalidOperation:
-            await update.message.reply_text("❌ أدخل مبلغاً صحيحاً.")
-            return
-
-        context.user_data.clear()
-
-        await update.message.reply_text(
-            "✅ تم استلام طلب الشحن.\n\n"
-            f"💰 المبلغ: {amount}\n"
-            "🛠️ يرجى التواصل مع الدعم لإتمام الدفع.",
-            reply_markup=menu()
-        )
-
-
-# APPLICATION
-token = os.getenv("BOT_TOKEN")
-
-if not token:
-    raise RuntimeError("BOT_TOKEN غير موجود في إعدادات البيئة")
-
-app = Application.builder().token(token).build()
-
-app.add_handler(CommandHandler("start", start))
-app.add_handler(CallbackQueryHandler(buttons))
-app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, messages))
-
-app.run_polling()
+  "accounts": "[]",
+  "bad_guys": "[]",
+  "daily_reward": "1",
+  "my_account_content": "\"\"",
+  "transfer_minimum": "5",
+  "sell_prices": "{\"20\": 50, \"966\": 100, \"971\": 100, \"1\": 150, \"44\": 150, \"7\": 75, \"default\": 25}",
+  "pending_accounts": "[]",
+  "number_files": "[]",
+  "sold_accounts_sessions": "{}",
+  "support_user": "\"@p350q\"",
+  "support_bot_url": "null",
+  "manual_stars_enabled": "false",
+  "manual_stars_username": "\"@p225q\"",
+  "auto_backup_enabled": "true",
+  "welcome_msg": "\"🌟 أهلاً بك في بوت ابـو يـزن لـبـيـع الارقـام\\n\\n📱 أرقام تيليجرام من دول مختلفة\\n✅ حسابات أصلية\\n⚡ استلام فوري بعد الشراء\\n💎 ضمان على الأرقام\\n\\n🆔 معرّفك: {}\\n⭐ رصيدك: {}\\n👤 اسم المستخدم: {}\"",
+  "rules_message": "\"📋 **شروط الاستخدام وسياسة الخصوصية**\\n\\n1️⃣ **الاستخدام القانوني**\\n   • يُسمح باستخدام البوت فقط للأغراض القانونية.\\n   • يجب الالتزام بقوانين بلدك وقواعد تيليجرام.\\n\\n2️⃣ **الضمان والاسترداد**\\n   • الحسابات المباعة غير قابلة للاسترداد بعد استلام كود التفعيل.\\n   • مدة الضمان: **24 ساعة** من وقت الشراء.\\n   • الضمان يغطي فقط عدم صلاحية الحساب (رقم غير فعال).\\n   • البوت غير مسؤول عن أي حظر أو تقييد يحدث للحساب بعد الشراء.\\n\\n3️⃣ **الأمان والخصوصية**\\n   • جميع بيانات الحسابات وجلسات المستخدمين **مشفرة** (تشفير بسيط).\\n   • كلمة مرور التحقق بخطوتين (2FA) تُرسل مع الحساب ويجب **تغييرها فوراً**.\\n   • نوصي بتسجيل الخروج من الحساب بعد الاستخدام (متاح زر في البوت).\\n\\n4️⃣ **مسؤولية المستخدم**\\n   • أنت المسؤول الوحيد عن استخدام الحساب المشترى.\\n   • لا تشارك بيانات الحساب مع أي شخص آخر.\\n   • في حالة وجود مشكلة، تواصل مع الدعم خلال 24 ساعة.\\n\\n5️⃣ **الحماية من الاختراق**\\n   • البوت يستخدم نظام حماية من محاولات الدخول المتكررة.\\n   • سيتم حظر أي محاولة اختراق أو استخدام غير مصرح به.\\n\\n6️⃣ **التواصل والدعم**\\n   • لأي استفسار أو مشكلة: {}\\n   • وقت الرد: خلال 24 ساعة كحد أقصى.\\n\\n🛑 **ملاحظة:** الرصيد والأسعار بالنجوم\\n\\n🔒 **باستخدامك للبوت، أنت توافق على هذه الشروط.**\"",
+  "maintenance_message": "\"🔧 البوت حالياً في وضع الصيانة.\\n\\n⏳ يرجى الانتظار حتى الانتهاء من الصيانة.\"",
+  "button_texts": "{\"buy\": \"🛒 شراء أرقام\", \"my_account\": \"👤 حسابي\", \"transfer\": \"♻️ تحويل رصيد\", \"recharge\": \"💳 شحن رصيد\", \"change_lang\": \"🌐 تغيير اللغة\", \"referral\": \"👥 الإحالة\", \"rules\": \"⚠️ الشروط\", \"support\": \"🆘 الدعم الفني\", \"trust_channel\": \"🔍 قناة التفعيلات\"}",
+  "button_colors": "{\"buy\": \"success\", \"buy_sessions\": \"primary\", \"daily_gift\": \"primary\", \"updates\": \"primary\", \"my_account\": \"primary\", \"transfer\": \"primary\", \"recharge\": \"success\", \"change_lang\": \"primary\", \"referral\": \"primary\", \"change_currency\": \"danger\", \"support\": \"danger\", \"trust_channel\": \"primary\"}",
+  "ui_v2_applied": "true",
+  "money_migrated_to_stars_v1": "true",
+  "referral_invites_required": "5",
+  "referral_reward": "1",
+  "referral_rule_v1": "true",
+  "menu_layout": "[[\"buy\", \"buy_sessions\"], [\"daily_gift\", \"my_account\"], [\"recharge\"], [\"transfer\", \"referral\"], [\"change_lang\", \"rules\"], [\"updates\", \"trust_channel\"], [\"support\"]]",
+  "transfer_layout_v1": "true",
+  "verified_8634237662": "true",
+  "lang_8634237662": "\"ar\"",
+  "verified_998347915": "true",
+  "lang_998347915": "\"ar\"",
+  "updates_channel": "\"POW_ER1\"",
+  "verified_9050002792": "true",
+  "lang_9050002792": "\"ar\"",
+  "trust_channel": "\"JDLD_UW\"",
+  "force": "[\"https://t.me/POW_ER1\", \"https://t.me/JDLD_UW\"]",
+  "support_admin_url": "\"https://t.me/MK_WY\"",
+  "stars_charge_disabled": "false",
+  "action_logs": "[{\"timestamp\": \"2026-12-31T13:37:14.074428\", \"action\": \"stars_charge_toggle\", \"details\": \"Admin 998347915 set stars_charge_disabled=False\"}]",
+  "exchange_rates": "{\"sham_syp_per_usd\": 14.275}",
+  "payment_methods": "[{\"type\": \"manual\", \"name\": \"شام كاش\", \"name_translations\": {\"ar\": \"شام كاش\"}, \"address\": \"55c252c04ced5f0802dad0d03164463d\", \"clisha\": \"حوّل المبلغ ثم أرسل صورة التأكيد، ولا ترسل بدون إثبات\", \"color\": \"primary\"}]",
+  "star_invoice_49df76bc44ed33f9689eb870d52144286be0dd1b440e27e7432093aaa827932a": "{\"user_id\": 9050002792, \"stars\": 1, \"status\": \"pending\", \"created_at\": \"2026-12-31T13:47:56.332169\", \"invoice_url\": \"https://t.me/$KAGLXGyTsVFgCwAAcgnVZEhUTCs\"}",
+  "stars_transaction_counter": "100001",
+  "star_transaction_100001": "{\"id\": \"100001\", \"user_id\": 998347915, \"username\": \"@MK_WY\", \"stars\": 1, \"kind\": \"recharge\", \"status\": \"completed\", \"created_at\": \"2026-12-31T13:50:19.679012\", \"payment_method\": \"telegram_stars\", \"charge_id\": \"stx_4WFryglWZA26ugDCrX27vTcHpmeHv_aNiu7NgMFFHYJaJdwrQQkrt9WAy7sy-U1k2ZkJxQLaZWDlJ9rVPsyflz4zdv9GOq4Ks-NWd3646ULA5X-Z78piNfOve-lWdu3\", \"telegram_payment_charge_id\": \"stx_4WFryglWZA26ugDCrX27vTcHpmeHv_aNiu7NgMFFHYJaJdwrQQkrt9WAy7sy-U1k2ZkJxQLaZWDlJ9rVPsyflz4zdv9GOq4Ks-NWd3646ULA5X-Z78piNfOve-lWdu3\", \"provider_charge_id\": \"998347915_24\", \"payment_message_id\": 83, \"refundable\": true}",
+  "star_payment_message_998347915_83": "\"100001\"",
+  "star_charge_index_01ca5ce7833236ac8987bc091728e1de011aceca68fc8b4d75c9f093e30f7724": "\"100001\"",
+  "star_invoice_ba5cf3bb3de681f155085db88ea364bdece75be62b31ee0ab14d059dd177aa7f": "{\"user_id\": 998347915, \"stars\": 1, \"status\": \"completed\", \"created_at\": \"2026-12-31T13:50:14.273221\", \"invoice_url\": \"https://t.me/$9ufRkmyTsVFiCwAA7lTPexg-_nA\", \"last_precheckout_query_id\": \"4287871646838703960\", \"transaction_id\": \"100001\", \"telegram_charge_id\": \"stx_4WFryglWZA26ugDCrX27vTcHpmeHv_aNiu7NgMFFHYJaJdwrQQkrt9WAy7sy-U1k2ZkJxQLaZWDlJ9rVPsyflz4zdv9GOq4Ks-NWd3646ULA5X-Z78piNfOve-lWdu3\", \"payment_count\": 1}",
+  "verified_8781711798": "true",
+  "lang_8781711798": "\"ar\"",
+  "verified_1212303196": "true",
+  "lang_1212303196": "\"ar\"",
+  "custom_account_types": "{\"spam_numbers\": {\"emoji\": \"⛔\", \"label_ar\": \"أرقام سبام\", \"label_en\": \"spam numbers\", \"label_ru\": \"spam numbers\", \"multiplier\": 0.15}, \"ارقام_سليمه\": {\"emoji\": \"✅\", \"label_ar\": \"ارقام سليمه\", \"label_en\": \"ارقام سليمه\", \"label_ru\": \"ارقام سليمه\", \"multiplier\": 0.3}}",
+  "verified_891287507": "true",
+  "lang_891287507": "\"ar\"",
+  "bot_stats": "{\"total_sales\": 0, \"total_revenue\": 0, \"total_users\": 5}",
+  "user_998347915": "{\"coins\": 1, \"id\": 998347915, \"username\": \"MK_WY\", \"first_name\": \"𝐀𝐋 𝐒𝐇𝐀𝐌𝐈\", \"stars_total\": 1, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:20:13.585776\"}",
+  "countries": "[{\"name\": \"أمريكا\", \"calling_code\": \"1\", \"price\": 15.0}]",
+  "add_acc_data_9050002792": "{\"calling_code\": \"1\", \"name\": \"أمريكا\", \"price\": \"15.0\", \"acc_type\": \"spam\"}",
+  "accounts_1": "[{\"phone_number\": \"12495604336\", \"two-step\": \"M\", \"session\": \"1AZWarzwBu0CILFwSE8PGhk3k606DC8UKk_XJApUqhmndwxnoezhHakpGZub6SMKERRgb9bHn6yn8SD0wK-hDC1IhsggQM-vjvWcOQ3eoa1co9NBCfv_cT_qEGCNe85F_is0nIz23OSW4EZ7tY25T_xpkGtnyqVE0pyuzqhXnt_uZeIhnur9oflGZ4ZexsA5QkxJuI0-8OZb2K6wB4kpo07rxpNLK2wKq3lJDlmjqWPYmgHctFUMKG79eCogs6p4I_ZVgmf3eF7S1ZIwo-r8zXb84x2t6FQiTM2NtkBi-EQXRSwQ9_CNtHaDihOzPpbr6wDSj-LDLC97ODjTFh-qeRo61EM2Vhgo=\", \"type\": \"spam\", \"added_at\": \"2026-12-31 14:50:58\", \"description\": \"رقم سبام\"}]",
+  "user_8781711798": "{\"coins\": 0, \"id\": 8781711798, \"username\": \"b_jlb\", \"first_name\": \"𝙈𝙞𝙠𝙚𝙮🖤.!(مورد ارقام)\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:53:51.120919\"}",
+  "buy_type_8781711798": "\"clean\"",
+  "user_8634237662": "{\"coins\": 0, \"id\": 8634237662, \"username\": \"RamosManager7\", \"first_name\": \"سعودي 🇸🇦 سليم\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:18:28.615117\"}",
+  "buy_mode_8634237662": "\"number\"",
+  "buy_mode_8781711798": "\"number\"",
+  "user_9050002792": "{\"coins\": 0, \"id\": 9050002792, \"username\": \"Shshsujji\", \"first_name\": \"Tim\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T13:32:44.630528\"}",
+  "user_891287507": "{\"coins\": 0, \"id\": 891287507, \"username\": \"\", \"first_name\": \"امريكي\", \"stars_total\": 0, \"purchases\": 0, \"joined_at\": \"2026-12-31T14:21:47.831502\"}",
+  "buy_mode_891287507": "\"number\"",
+  "buy_type_891287507": "\"spam\"",
+  "buy_type_8634237662": "\"spam_numbers\"",
+  "add_acc_type_9050002792": "\"ارقام_سليمه\"",
+  "admins": "[998347915]",
+  "maintenance_mode": "true",
+  "last_auto_backup": "\"2026-12-31_16-17-04\"",
+  "auto_crypto_last_block": "142566044",
+  "auto_crypto_bnb_last_block": "142614005"
+}
